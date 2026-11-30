@@ -58,6 +58,18 @@ h1 em{font-style:italic;font-weight:600;background:linear-gradient(90deg,var(--g
 .card.taken .img{filter:grayscale(.6)}
 .mine{font-size:13px;color:var(--ok);text-align:center}
 .mine button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;margin-left:4px}
+.prog{margin-top:4px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .6s}
+.pt{display:flex;justify-content:space-between;font-size:13px;color:#C6CDE6;margin-top:6px}
+.pt b{color:var(--gold2)}
+.acts{display:flex;gap:8px;margin-top:auto}
+.acts .btn{flex:1;padding:12px 8px;font-size:14px}
+.btn.alt{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--cream);border-radius:99px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.chip:hover,.chip.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.mine{display:flex;flex-direction:column;gap:2px}
 .empty{text-align:center;color:var(--muted);padding:50px 0}
 footer{text-align:center;padding:40px 0 60px;color:var(--muted);font-size:13px}
 footer button{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;text-decoration:underline;margin-top:8px}
@@ -102,7 +114,7 @@ th{color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:.08em;text-t
     <div class="eyebrow">From Senegal to the world</div>
     <h1>Sokhna Diarra<br><em>fête ses 27 ans</em></h1>
     <div class="date">Jeudi 17 décembre 2026</div>
-    <p class="intro">Merci d'être là pour célébrer avec moi Voici quelques idées qui me feraient plaisir. Choisis un cadeau, réserve-le avec ton prénom, et il disparaît de la liste des autres pour éviter les doublons. Ta présence reste le plus beau des cadeaux.</p>
+    <p class="intro">Merci d'être là pour célébrer avec moi. Voici quelques idées qui me feraient plaisir. Tu peux offrir un cadeau en entier ou participer avec le montant de ton choix : la barre montre où on en est, et un cadeau complet passe en « Complet » pour tout le monde. Ta présence reste le plus beau des cadeaux.</p>
     <div class="count" id="count"></div>
   </header>
 
@@ -110,13 +122,13 @@ th{color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:.08em;text-t
     <h2>Mon espace</h2>
     <p class="sub">Toi seule vois cette partie. Pour ajouter ou modifier un cadeau, écris directement dans ton Google Sheet.</p>
     <div class="kpis" id="kpis"></div>
-    <div class="tbl"><table><thead><tr><th>Cadeau</th><th>Offert par</th><th>Message</th><th>Date</th></tr></thead><tbody id="atable"></tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>Cadeau</th><th>Montant</th><th>Participant</th><th>Message</th><th>Date</th></tr></thead><tbody id="atable"></tbody></table></div>
   </section>
 
   <div class="stats" id="filters">
     <button class="pill on" data-f="all">Tous</button>
-    <button class="pill" data-f="free">Encore disponibles</button>
-    <button class="pill" data-f="taken">Déjà réservés</button>
+    <button class="pill" data-f="free">Encore ouverts</button>
+    <button class="pill" data-f="taken">Complets</button>
   </div>
   <main class="grid" id="grid"><div class="loader" style="grid-column:1/-1"></div></main>
 
@@ -127,19 +139,24 @@ th{color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:.08em;text-t
 </div>
 
 <div class="modal" id="modal"><div class="sheet">
-  <h2 id="mTitle">Réserver ce cadeau</h2>
+  <h2 id="mTitle">Participer</h2>
   <p class="sub" id="mSub"></p>
+  <div id="amountBox">
+    <label for="amount">Ma participation (€)</label>
+    <input id="amount" type="number" min="1" step="1" inputmode="decimal" placeholder="Ex. 50">
+    <div class="chips" id="chips"></div>
+  </div>
   <label for="name">Ton prénom et nom</label>
   <input id="name" maxlength="80" placeholder="Ex. Aminata D." autocomplete="name">
   <label for="msg">Un petit mot pour Diarra (facultatif)</label>
   <textarea id="msg" maxlength="500" placeholder="Joyeux anniversaire..."></textarea>
   <div class="err" id="err"></div>
-  <div class="row"><button class="ghost" id="cancel">Annuler</button><button class="btn" id="confirm">Je l'offre</button></div>
+  <div class="row"><button class="ghost" id="cancel">Annuler</button><button class="btn" id="confirm">Valider</button></div>
 </div></div>
 
 <div class="modal" id="amodal"><div class="sheet">
   <h2>Espace Diarra</h2>
-  <p class="sub">Entre ton code secret pour voir qui offre quoi.</p>
+  <p class="sub">Entre ton code secret pour voir qui participe à quoi.</p>
   <input id="code" type="password" placeholder="Code secret">
   <div class="err" id="aerr"></div>
   <div class="row"><button class="ghost" id="acancel">Fermer</button><button class="btn" id="aok">Entrer</button></div>
@@ -176,60 +193,89 @@ const links = l => { const u = String(l || '').split(/\s+/).filter(x => /^https?
     const t = h.includes('revolut') ? 'Envoyer via Revolut' : h.includes('paypal') ? 'Envoyer via PayPal' : 'Voir le cadeau';
     return `<a class="link${t !== 'Voir le cadeau' ? ' pay' : ''}" href="${esc(x)}" target="_blank" rel="noopener">${t} ↗</a>`; }).join('') + '</div>'; };
 const initial = t => esc(String(t).trim().charAt(0).toUpperCase());
+const eur = n => (Math.round(n * 100) / 100).toLocaleString('fr-FR') + ' €';
+const left = i => Math.max(0, Math.round((i.goal - i.raised) * 100) / 100);
+let mode = 'part';
 
 function render() {
-  const left = items.filter(i => !i.reserved).length;
+  const open = items.filter(i => !i.complete).length;
   document.querySelectorAll('.pill').forEach(p => {
     const f = p.dataset.f; p.classList.toggle('on', f === filter);
-    if (f === 'free') p.textContent = `Encore disponibles (${left})`;
-    if (f === 'taken') p.textContent = `Déjà réservés (${items.length - left})`;
+    if (f === 'free') p.textContent = `Encore ouverts (${open})`;
+    if (f === 'taken') p.textContent = `Complets (${items.length - open})`;
     if (f === 'all') p.textContent = `Tous (${items.length})`;
   });
-  const list = items.filter(i => filter === 'all' || (filter === 'free' ? !i.reserved : i.reserved));
+  const list = items.filter(i => filter === 'all' || (filter === 'free' ? !i.complete : i.complete));
   if (!list.length) { $('#grid').innerHTML = `<p class="empty" style="grid-column:1/-1">${items.length ? 'Rien ici pour le moment.' : 'La liste arrive très bientôt'}</p>`; return; }
-  $('#grid').innerHTML = list.map((i, n) => {
-    const own = mine[i.id];
+  $('#grid').innerHTML = list.map(i => {
+    const own = Object.entries(mine).filter(([, v]) => v.id === i.id);
     const img = i.image ? `<img src="${esc(i.image)}" alt="" loading="lazy" onerror="this.remove()">` : '';
-    return `<article class="card ${i.reserved ? 'taken' : ''}">
+    const pct = i.goal > 0 ? Math.min(100, i.raised / i.goal * 100) : (i.complete ? 100 : 0);
+    const prog = i.goal > 0 ? `<div class="prog"><div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="pt"><span><b>${eur(i.raised)}</b> sur ${eur(i.goal)}</span><span>${i.count} participant${i.count > 1 ? 's' : ''}</span></div></div>` : '';
+    const mineHtml = own.length ? `<div class="mine">${own.map(([t, v]) => `<span>✓ Tu participes${v.amount ? ' (' + eur(v.amount) + ')' : ''}<button data-cancel="${esc(t)}">annuler</button></span>`).join('')}</div>` : '';
+    let acts;
+    if (i.complete) acts = `<button class="btn" disabled>Complet, merci !</button>`;
+    else if (i.goal > 0) acts = `<div class="acts"><button class="btn alt" data-id="${esc(i.id)}" data-mode="part">Participer</button><button class="btn" data-id="${esc(i.id)}" data-mode="full">Offrir le reste</button></div>`;
+    else acts = `<button class="btn" data-id="${esc(i.id)}" data-mode="full">Je l'offre</button>`;
+    return `<article class="card ${i.complete ? 'taken' : ''}">
       <div class="img">${img || `<span class="mono">${initial(i.title)}</span>`}${i.price ? `<span class="tag">${esc(i.price)}</span>` : ''}</div>
       <div class="body">
         <h3>${esc(i.title)}</h3>
         ${i.description ? `<p>${esc(i.description)}</p>` : ''}
         ${links(i.link)}
-        ${own ? `<div class="mine">✓ Tu offres ce cadeau<button data-cancel="${esc(i.id)}">annuler</button></div>`
-          : `<button class="btn" data-id="${esc(i.id)}" ${i.reserved ? 'disabled' : ''}>${i.reserved ? 'Déjà réservé' : 'Je l\'offre'}</button>`}
+        ${prog}${mineHtml}${acts}
       </div></article>`;
   }).join('');
 }
 
 async function load() {
-  try { const r = await call({}); if (!r.ok) throw 0; items = r.items;
-    Object.keys(mine).forEach(id => { if (!items.find(i => i.id === id && i.reserved)) delete mine[id]; });
-    localStorage.setItem('wl_mine', JSON.stringify(mine)); render();
-  } catch { $('#grid').innerHTML = '<p class="empty" style="grid-column:1/-1">Impossible de charger la liste, réessaie dans un instant.</p>'; }
+  try { const r = await call({}); if (!r.ok) throw 0; items = r.items; render(); }
+  catch { $('#grid').innerHTML = '<p class="empty" style="grid-column:1/-1">Impossible de charger la liste, réessaie dans un instant.</p>'; }
 }
+
+function setChips() {
+  const l = left(current), opts = [20, 50, 100, 200].filter(v => v < l);
+  $('#chips').innerHTML = opts.map(v => `<button class="chip" data-v="${v}">${v} €</button>`).join('') + `<button class="chip" data-v="${l}">Tout le reste (${eur(l)})</button>`;
+}
+$('#chips').onclick = e => { const v = e.target.dataset.v; if (!v) return; $('#amount').value = v;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === e.target)); };
 
 $('#filters').onclick = e => { if (e.target.dataset.f) { filter = e.target.dataset.f; render(); } };
 $('#grid').onclick = async e => {
-  const id = e.target.dataset.id, cid = e.target.dataset.cancel;
-  if (id) { current = items.find(i => i.id === id); $('#mSub').textContent = current.title; $('#err').textContent = '';
-    $('#name').value = localStorage.getItem('wl_name') || ''; $('#modal').classList.add('open'); $('#name').focus(); }
-  if (cid && confirm('Annuler ta réservation pour ce cadeau ?')) {
-    const r = await call({ action: 'cancel', id: cid, token: mine[cid] });
-    if (r.ok) { delete mine[cid]; localStorage.setItem('wl_mine', JSON.stringify(mine)); toast('Réservation annulée'); }
-    load();
+  const id = e.target.dataset.id, tok = e.target.dataset.cancel;
+  if (id) {
+    current = items.find(i => i.id === id); mode = e.target.dataset.mode; $('#err').textContent = '';
+    const hasGoal = current.goal > 0;
+    $('#mTitle').textContent = mode === 'part' ? 'Participer à ce cadeau' : (hasGoal ? 'Offrir le reste' : 'Offrir ce cadeau');
+    $('#mSub').textContent = current.title + (hasGoal ? ` · il reste ${eur(left(current))}` : '');
+    $('#amountBox').style.display = mode === 'part' ? '' : 'none';
+    $('#amount').value = ''; if (mode === 'part') setChips();
+    $('#confirm').textContent = mode === 'part' ? 'Je participe' : (hasGoal ? `J'offre ${eur(left(current))}` : 'Je l\'offre');
+    $('#name').value = localStorage.getItem('wl_name') || ''; $('#modal').classList.add('open');
+    (mode === 'part' ? $('#amount') : $('#name')).focus();
+  }
+  if (tok && confirm('Annuler ta participation ?')) {
+    const r = await call({ action: 'cancel', token: tok });
+    delete mine[tok]; localStorage.setItem('wl_mine', JSON.stringify(mine));
+    if (r.ok) toast('Participation annulée'); load();
   }
 };
 $('#cancel').onclick = () => $('#modal').classList.remove('open');
 $('#confirm').onclick = async () => {
   const name = $('#name').value.trim(); if (!name) { $('#err').textContent = 'Indique ton prénom pour que Diarra sache que c\'est toi'; return; }
-  const b = $('#confirm'); b.disabled = true; b.textContent = 'Un instant...';
-  try { const r = await call({ action: 'reserve', id: current.id, name, message: $('#msg').value });
+  const amount = parseFloat(String($('#amount').value).replace(',', '.'));
+  if (mode === 'part' && !(amount > 0)) { $('#err').textContent = 'Indique le montant de ta participation'; return; }
+  const b = $('#confirm'), label = b.textContent; b.disabled = true; b.textContent = 'Un instant...';
+  try {
+    const r = await call({ action: 'give', id: current.id, name, message: $('#msg').value, amount: mode === 'part' ? amount : '', full: mode === 'full' ? '1' : '' });
     if (!r.ok) { $('#err').textContent = r.error; load(); return; }
-    mine[current.id] = r.token; localStorage.setItem('wl_mine', JSON.stringify(mine)); localStorage.setItem('wl_name', name);
-    $('#modal').classList.remove('open'); $('#msg').value = ''; toast('Merci ' + name.split(' ')[0] + ' ! Cadeau réservé'); load();
+    mine[r.token] = { id: current.id, amount: r.amount }; localStorage.setItem('wl_mine', JSON.stringify(mine)); localStorage.setItem('wl_name', name);
+    $('#modal').classList.remove('open'); $('#msg').value = '';
+    toast('Merci ' + name.split(' ')[0] + ' !' + (r.amount ? ' Participation de ' + eur(r.amount) + ' enregistrée' : ' Cadeau réservé'));
+    load();
   } catch { $('#err').textContent = 'Erreur de connexion, réessaie.'; }
-  finally { b.disabled = false; b.textContent = 'Je l\'offre'; }
+  finally { b.disabled = false; b.textContent = label; }
 };
 
 $('#adminBtn').onclick = () => { $('#aerr').textContent = ''; $('#amodal').classList.add('open'); $('#code').focus(); };
@@ -238,15 +284,20 @@ async function openAdmin(code) {
   const r = await call({ action: 'admin', code });
   if (!r.ok) { $('#aerr').textContent = r.error; sessionStorage.removeItem('wl_code'); return false; }
   sessionStorage.setItem('wl_code', code);
-  const g = r.items, t = g.filter(i => i.by);
-  $('#kpis').innerHTML = `<div class="kpi"><b>${g.length}</b><span>cadeaux</span></div><div class="kpi"><b>${t.length}</b><span>réservés</span></div><div class="kpi"><b>${g.length - t.length}</b><span>restants</span></div>`;
-  $('#atable').innerHTML = g.map(i => `<tr><td>${esc(i.title)}</td><td>${i.by ? `<span class="ok">${esc(i.by)}</span>` : '<span class="no">Disponible</span>'}</td><td>${esc(i.message)}</td><td>${i.date ? new Date(i.date).toLocaleDateString('fr-FR') : ''}</td></tr>`).join('');
+  const g = r.items, done = g.filter(i => i.complete).length, total = g.reduce((a, i) => a + i.raised, 0), people = g.reduce((a, i) => a + i.count, 0);
+  $('#kpis').innerHTML = `<div class="kpi"><b>${eur(total)}</b><span>promis au total</span></div><div class="kpi"><b>${people}</b><span>participations</span></div><div class="kpi"><b>${done} / ${g.length}</b><span>cadeaux complets</span></div>`;
+  $('#atable').innerHTML = g.map(i => {
+    const head = `<tr><td><b>${esc(i.title)}</b></td><td>${i.goal > 0 ? `<span class="${i.complete ? 'ok' : ''}">${eur(i.raised)} / ${eur(i.goal)}</span>` : (i.complete ? '<span class="ok">Offert</span>' : '')}</td><td colspan="3">${i.parts.length ? '' : '<span class="no">Personne pour le moment</span>'}</td></tr>`;
+    return head + i.parts.map(x => `<tr><td></td><td>${x.amount ? eur(x.amount) : 'En entier'}</td><td class="ok">${esc(x.name)}</td><td>${esc(x.message)}</td><td>${x.date ? new Date(x.date).toLocaleDateString('fr-FR') : ''}</td></tr>`).join('');
+  }).join('');
   $('#admin').classList.add('open'); $('#amodal').classList.remove('open'); return true;
 }
 $('#aok').onclick = () => openAdmin($('#code').value.trim());
 $('#code').onkeydown = e => { if (e.key === 'Enter') $('#aok').click(); };
 $('#name').onkeydown = e => { if (e.key === 'Enter') $('#confirm').click(); };
 if (sessionStorage.getItem('wl_code')) openAdmin(sessionStorage.getItem('wl_code'));
+// anciennes réservations locales (ancien format) : on les oublie
+Object.keys(mine).forEach(k => { if (typeof mine[k] !== 'object') delete mine[k]; }); localStorage.setItem('wl_mine', JSON.stringify(mine));
 load();
 </script>
 </body>
