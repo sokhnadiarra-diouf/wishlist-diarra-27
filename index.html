@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wishlist · Sokhna Diarra · 27 ans</title>
-<meta name="description" content="La wishlist d'anniversaire de Sokhna Diarra, 27 ans le 17 décembre 2026. Choisis un cadeau et réserve-le.">
-<meta property="og:title" content="Wishlist · Sokhna Diarra fête ses 27 ans">
-<meta property="og:description" content="17 décembre 2026 · Choisis un cadeau et réserve-le pour que personne ne l'offre en double.">
+<title>Wishlist · Votre Queen · Twenty Seven</title>
+<meta name="description" content="La wishlist de votre Queen pour le 17 décembre. Choisis un cadeau, participe et laisse-lui une lettre.">
+<meta property="og:title" content="Votre Queen prend un an de plus · Twenty Seven">
+<meta property="og:description" content="17 décembre · Choisis un cadeau, participe avec le montant de ton choix et laisse-lui une lettre.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 40'><path d='M4 32 L2 8 L15 20 L26 3 L37 20 L50 8 L48 32 Z' fill='%23D9B45B'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -149,9 +149,9 @@ th{color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:.08em;text-t
   <header>
     <div class="crown"><svg width="52" height="40" viewBox="0 0 52 40" fill="none"><path d="M4 32 L2 8 L15 20 L26 3 L37 20 L50 8 L48 32 Z" fill="url(#g)" stroke="#F3DC9A" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="34" width="44" height="4" rx="2" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="52" y2="40"><stop stop-color="#D9B45B"/><stop offset="1" stop-color="#F3DC9A"/></linearGradient></defs></svg></div>
     <div class="eyebrow">From Senegal to the world</div>
-    <h1>Sokhna Diarra<br><em>fête ses 27 ans</em></h1>
-    <div class="date">Jeudi 17 décembre 2026</div>
-    <p class="intro">Merci d'être là pour célébrer avec moi. Voici quelques idées qui me feraient plaisir. Tu peux offrir un cadeau en entier ou participer avec le montant de ton choix, puis l'envoyer par Revolut ou PayPal. Glisse-moi aussi une petite lettre, je les garderai toutes. Ta présence reste le plus beau des cadeaux.</p>
+    <h1>Votre Queen<br><em>prend un an de plus</em></h1>
+    <div class="date">Twenty Seven · 17 décembre</div>
+    <p class="intro">Voici quelques idées qui me feraient plaisir. Tu peux offrir un cadeau en entier ou participer avec le montant de ton choix, puis l'envoyer par Revolut ou PayPal. Glisse-moi aussi une petite lettre, je les garderai toutes.</p>
     <div class="count" id="count"></div>
   </header>
 
@@ -358,7 +358,7 @@ async function openAdmin(code) {
   }).join('');
   const L = []; g.forEach(i => i.parts.forEach(x => { if (String(x.message).trim()) L.push(Object.assign({ title: i.title }, x)); }));
   L.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  $('#letters').innerHTML = L.length ? L.map(x => `<article class="letter"><div class="lt-crown">${crownSvg}</div><div class="lt-head">Pour Sokhna Diarra · 27 ans</div>
+  $('#letters').innerHTML = L.length ? L.map(x => `<article class="letter"><div class="lt-crown">${crownSvg}</div><div class="lt-head">Pour notre Queen · Twenty Seven</div>
     <div class="lt-body">${esc(x.message)}</div><div class="lt-sign">Avec tout mon amour,<br><b>${esc(x.name)}</b></div>
     <div class="lt-foot">${esc(x.title)}${x.amount ? ' · ' + eur(x.amount) : ''}${x.date ? ' · ' + new Date(x.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</div></article>`).join('')
     : '<p class="noletters">Tes lettres apparaîtront ici dès que tes proches t\'écriront.</p>';
