@@ -167,7 +167,10 @@ async function call(params) {
   return r.json();
 }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3200); }
-const emojis = ['🎁','💎','👜','✨','🌸','💄','📚','🎀','👠','🕯️'];
+const emojis = ['🎁','✨','🌸','🎀','💝'];
+const pick = (t, n) => { t = String(t).toLowerCase();
+  const m = [['sac','👜'],['boucle','💎'],['bague','💍'],['bracelet','📿'],['collier','📿'],['terrain','🏡'],['watch','⌚'],['montre','⌚'],['virement','💸'],['argent','💸'],['parfum','🌹'],['livre','📚'],['voyage','✈️']];
+  const f = m.find(([k]) => t.includes(k)); return f ? f[1] : emojis[n % emojis.length]; };
 
 function render() {
   const left = items.filter(i => !i.reserved).length;
@@ -183,7 +186,7 @@ function render() {
     const own = mine[i.id];
     const img = i.image ? `<img src="${esc(i.image)}" alt="" loading="lazy" onerror="this.remove()">` : '';
     return `<article class="card ${i.reserved ? 'taken' : ''}">
-      <div class="img">${img || emojis[n % emojis.length]}${i.price ? `<span class="tag">${esc(i.price)}</span>` : ''}</div>
+      <div class="img">${img || pick(i.title, n)}${i.price ? `<span class="tag">${esc(i.price)}</span>` : ''}</div>
       <div class="body">
         <h3>${esc(i.title)}</h3>
         ${i.description ? `<p>${esc(i.description)}</p>` : ''}
