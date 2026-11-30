@@ -48,6 +48,9 @@ h1 em{font-style:italic;font-weight:600;background:linear-gradient(90deg,var(--g
 .body p{color:#C6CDE6;font-size:14px;line-height:1.5}
 .link{font-size:13px;color:var(--blush);text-decoration:none;font-weight:500}
 .link:hover{text-decoration:underline}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.link.pay{border:1px solid var(--blush);border-radius:999px;padding:6px 12px}
+.link.pay:hover{background:var(--blush);color:var(--navy);text-decoration:none}
 .btn{margin-top:auto;border:0;border-radius:14px;padding:13px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;background:linear-gradient(90deg,var(--gold),var(--gold2));color:var(--navy);transition:.2s}
 .btn:hover{filter:brightness(1.07)}
 .btn[disabled]{background:rgba(255,255,255,.08);color:var(--muted);cursor:default}
@@ -168,6 +171,10 @@ async function call(params) {
   return r.json();
 }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3200); }
+const links = l => { const u = String(l || '').split(/\s+/).filter(x => /^https?:\/\//.test(x)); if (!u.length) return '';
+  return '<div class="links">' + u.map(x => { const h = x.toLowerCase();
+    const t = h.includes('revolut') ? 'Envoyer via Revolut' : h.includes('paypal') ? 'Envoyer via PayPal' : 'Voir le cadeau';
+    return `<a class="link${t !== 'Voir le cadeau' ? ' pay' : ''}" href="${esc(x)}" target="_blank" rel="noopener">${t} ↗</a>`; }).join('') + '</div>'; };
 const initial = t => esc(String(t).trim().charAt(0).toUpperCase());
 
 function render() {
@@ -188,7 +195,7 @@ function render() {
       <div class="body">
         <h3>${esc(i.title)}</h3>
         ${i.description ? `<p>${esc(i.description)}</p>` : ''}
-        ${i.link ? `<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener">Voir le cadeau ↗</a>` : ''}
+        ${links(i.link)}
         ${own ? `<div class="mine">✓ Tu offres ce cadeau<button data-cancel="${esc(i.id)}">annuler</button></div>`
           : `<button class="btn" data-id="${esc(i.id)}" ${i.reserved ? 'disabled' : ''}>${i.reserved ? 'Déjà réservé' : 'Je l\'offre'}</button>`}
       </div></article>`;
