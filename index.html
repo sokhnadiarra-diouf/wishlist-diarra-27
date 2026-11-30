@@ -7,7 +7,7 @@
 <meta name="description" content="La wishlist d'anniversaire de Sokhna Diarra, 27 ans le 17 décembre 2026. Choisis un cadeau et réserve-le.">
 <meta property="og:title" content="Wishlist · Sokhna Diarra fête ses 27 ans">
 <meta property="og:description" content="17 décembre 2026 · Choisis un cadeau et réserve-le pour que personne ne l'offre en double.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 40'><path d='M4 32 L2 8 L15 20 L26 3 L37 20 L50 8 L48 32 Z' fill='%23D9B45B'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ a{color:inherit}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 header{padding:70px 0 40px;text-align:center}
-.crown{font-size:44px;filter:drop-shadow(0 6px 18px rgba(217,180,91,.5))}
+.crown{filter:drop-shadow(0 6px 18px rgba(217,180,91,.5))}
 .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600;margin-top:14px}
 h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(42px,7vw,84px);line-height:1.02;margin:14px 0 6px}
 h1 em{font-style:italic;font-weight:600;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--blush));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -39,9 +39,10 @@ h1 em{font-style:italic;font-weight:600;background:linear-gradient(90deg,var(--g
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding-bottom:40px}
 .card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-4px);border-color:rgba(217,180,91,.55)}
-.img{aspect-ratio:4/3;background:linear-gradient(135deg,var(--navy2),#1d2b5c);display:flex;align-items:center;justify-content:center;font-size:54px;position:relative}
-.img img{width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;top:12px;left:12px;background:rgba(11,21,48,.85);border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px}
+.img{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,var(--navy2),#1d2b5c);display:flex;align-items:center;justify-content:center;font-size:54px;position:relative}
+.img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.mono{font-family:'Playfair Display',serif;font-size:64px;color:var(--gold2);opacity:.8}
+.tag{position:absolute;z-index:1;top:12px;left:12px;background:rgba(11,21,48,.85);border:1px solid var(--gold);color:var(--gold2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px}
 .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body h3{font-family:'Playfair Display',serif;font-size:21px;line-height:1.2}
 .body p{color:#C6CDE6;font-size:14px;line-height:1.5}
@@ -94,16 +95,16 @@ th{color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:.08em;text-t
 <div class="bg"></div>
 <div class="wrap">
   <header>
-    <div class="crown">👑</div>
+    <div class="crown"><svg width="52" height="40" viewBox="0 0 52 40" fill="none"><path d="M4 32 L2 8 L15 20 L26 3 L37 20 L50 8 L48 32 Z" fill="url(#g)" stroke="#F3DC9A" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="34" width="44" height="4" rx="2" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="52" y2="40"><stop stop-color="#D9B45B"/><stop offset="1" stop-color="#F3DC9A"/></linearGradient></defs></svg></div>
     <div class="eyebrow">From Senegal to the world</div>
     <h1>Sokhna Diarra<br><em>fête ses 27 ans</em></h1>
     <div class="date">Jeudi 17 décembre 2026</div>
-    <p class="intro">Merci d'être là pour célébrer avec moi ✨ Voici quelques idées qui me feraient plaisir. Choisis un cadeau, réserve-le avec ton prénom, et il disparaît de la liste des autres pour éviter les doublons. Ta présence reste le plus beau des cadeaux.</p>
+    <p class="intro">Merci d'être là pour célébrer avec moi Voici quelques idées qui me feraient plaisir. Choisis un cadeau, réserve-le avec ton prénom, et il disparaît de la liste des autres pour éviter les doublons. Ta présence reste le plus beau des cadeaux.</p>
     <div class="count" id="count"></div>
   </header>
 
   <section class="admin" id="admin">
-    <h2>Mon espace 👑</h2>
+    <h2>Mon espace</h2>
     <p class="sub">Toi seule vois cette partie. Pour ajouter ou modifier un cadeau, écris directement dans ton Google Sheet.</p>
     <div class="kpis" id="kpis"></div>
     <div class="tbl"><table><thead><tr><th>Cadeau</th><th>Offert par</th><th>Message</th><th>Date</th></tr></thead><tbody id="atable"></tbody></table></div>
@@ -130,7 +131,7 @@ th{color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:.08em;text-t
   <label for="msg">Un petit mot pour Diarra (facultatif)</label>
   <textarea id="msg" maxlength="500" placeholder="Joyeux anniversaire..."></textarea>
   <div class="err" id="err"></div>
-  <div class="row"><button class="ghost" id="cancel">Annuler</button><button class="btn" id="confirm">Je l'offre 🎁</button></div>
+  <div class="row"><button class="ghost" id="cancel">Annuler</button><button class="btn" id="confirm">Je l'offre</button></div>
 </div></div>
 
 <div class="modal" id="amodal"><div class="sheet">
@@ -156,7 +157,7 @@ for (let i = 0; i < 40; i++) { const s = document.createElement('div'); s.classN
 
 function tick() {
   const d = BIRTHDAY - new Date();
-  if (d <= 0) { $('#count').innerHTML = '<div class="date" style="font-size:22px">🎉 Joyeux anniversaire Diarra ! 🎉</div>'; return; }
+  if (d <= 0) { $('#count').innerHTML = '<div class="date" style="font-size:22px">Joyeux anniversaire Diarra !</div>'; return; }
   const u = [[Math.floor(d/864e5),'jours'],[Math.floor(d/36e5)%24,'heures'],[Math.floor(d/6e4)%60,'min'],[Math.floor(d/1e3)%60,'sec']];
   $('#count').innerHTML = u.map(([v,l]) => `<div class="cbox"><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
 }
@@ -167,10 +168,7 @@ async function call(params) {
   return r.json();
 }
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3200); }
-const emojis = ['🎁','✨','🌸','🎀','💝'];
-const pick = (t, n) => { t = String(t).toLowerCase();
-  const m = [['sac','👜'],['boucle','💎'],['bague','💍'],['bracelet','📿'],['collier','📿'],['terrain','🏡'],['watch','⌚'],['montre','⌚'],['virement','💸'],['argent','💸'],['parfum','🌹'],['livre','📚'],['voyage','✈️']];
-  const f = m.find(([k]) => t.includes(k)); return f ? f[1] : emojis[n % emojis.length]; };
+const initial = t => esc(String(t).trim().charAt(0).toUpperCase());
 
 function render() {
   const left = items.filter(i => !i.reserved).length;
@@ -181,18 +179,18 @@ function render() {
     if (f === 'all') p.textContent = `Tous (${items.length})`;
   });
   const list = items.filter(i => filter === 'all' || (filter === 'free' ? !i.reserved : i.reserved));
-  if (!list.length) { $('#grid').innerHTML = `<p class="empty" style="grid-column:1/-1">${items.length ? 'Rien ici pour le moment.' : 'La liste arrive très bientôt ✨'}</p>`; return; }
+  if (!list.length) { $('#grid').innerHTML = `<p class="empty" style="grid-column:1/-1">${items.length ? 'Rien ici pour le moment.' : 'La liste arrive très bientôt'}</p>`; return; }
   $('#grid').innerHTML = list.map((i, n) => {
     const own = mine[i.id];
     const img = i.image ? `<img src="${esc(i.image)}" alt="" loading="lazy" onerror="this.remove()">` : '';
     return `<article class="card ${i.reserved ? 'taken' : ''}">
-      <div class="img">${img || pick(i.title, n)}${i.price ? `<span class="tag">${esc(i.price)}</span>` : ''}</div>
+      <div class="img">${img || `<span class="mono">${initial(i.title)}</span>`}${i.price ? `<span class="tag">${esc(i.price)}</span>` : ''}</div>
       <div class="body">
         <h3>${esc(i.title)}</h3>
         ${i.description ? `<p>${esc(i.description)}</p>` : ''}
         ${i.link ? `<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener">Voir le cadeau ↗</a>` : ''}
         ${own ? `<div class="mine">✓ Tu offres ce cadeau<button data-cancel="${esc(i.id)}">annuler</button></div>`
-          : `<button class="btn" data-id="${esc(i.id)}" ${i.reserved ? 'disabled' : ''}>${i.reserved ? 'Déjà réservé 💛' : 'Je l\'offre 🎁'}</button>`}
+          : `<button class="btn" data-id="${esc(i.id)}" ${i.reserved ? 'disabled' : ''}>${i.reserved ? 'Déjà réservé' : 'Je l\'offre'}</button>`}
       </div></article>`;
   }).join('');
 }
@@ -217,14 +215,14 @@ $('#grid').onclick = async e => {
 };
 $('#cancel').onclick = () => $('#modal').classList.remove('open');
 $('#confirm').onclick = async () => {
-  const name = $('#name').value.trim(); if (!name) { $('#err').textContent = 'Indique ton prénom pour que Diarra sache que c\'est toi 💛'; return; }
+  const name = $('#name').value.trim(); if (!name) { $('#err').textContent = 'Indique ton prénom pour que Diarra sache que c\'est toi'; return; }
   const b = $('#confirm'); b.disabled = true; b.textContent = 'Un instant...';
   try { const r = await call({ action: 'reserve', id: current.id, name, message: $('#msg').value });
     if (!r.ok) { $('#err').textContent = r.error; load(); return; }
     mine[current.id] = r.token; localStorage.setItem('wl_mine', JSON.stringify(mine)); localStorage.setItem('wl_name', name);
-    $('#modal').classList.remove('open'); $('#msg').value = ''; toast('Merci ' + name.split(' ')[0] + ' ! Cadeau réservé 🎁'); load();
+    $('#modal').classList.remove('open'); $('#msg').value = ''; toast('Merci ' + name.split(' ')[0] + ' ! Cadeau réservé'); load();
   } catch { $('#err').textContent = 'Erreur de connexion, réessaie.'; }
-  finally { b.disabled = false; b.textContent = 'Je l\'offre 🎁'; }
+  finally { b.disabled = false; b.textContent = 'Je l\'offre'; }
 };
 
 $('#adminBtn').onclick = () => { $('#aerr').textContent = ''; $('#amodal').classList.add('open'); $('#code').focus(); };
