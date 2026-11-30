@@ -273,7 +273,7 @@ const links = l => { const u = String(l || '').split(/\s+/).filter(x => /^https?
     return `<a class="link${t !== 'Voir le cadeau' ? ' pay' : ''}" href="${esc(x)}" target="_blank" rel="noopener">${t} ↗</a>`; }).join('') + '</div>'; };
 const initial = t => esc(String(t).trim().charAt(0).toUpperCase());
 const eur = n => (Math.round(n * 100) / 100).toLocaleString('fr-FR') + ' €';
-const RATE = 655.957;
+const RATE = 655.957, MIN = 50;
 let cur = localStorage.getItem('wl_cur') || 'EUR';
 const cfa = n => (Math.round(n * RATE / 100) * 100).toLocaleString('fr-FR') + ' FCFA';
 const money = n => cur === 'XOF' ? cfa(n) : eur(n);
@@ -337,9 +337,9 @@ async function load() {
 function setChips() {
   const l = left(current);
   const lc = cur === 'XOF' ? Math.round(l * RATE / 100) * 100 : l;
-  const base = cur === 'XOF' ? [10000, 25000, 50000, 100000] : [20, 50, 100, 200];
+  const base = cur === 'XOF' ? [35000, 50000, 100000, 200000] : [50, 100, 200, 300];
   $('#amountLabel').textContent = cur === 'XOF' ? 'Ma participation (FCFA)' : 'Ma participation (€)';
-  $('#amount').placeholder = cur === 'XOF' ? 'Ex. 25 000' : 'Ex. 50';
+  $('#amount').placeholder = cur === 'XOF' ? 'Minimum 32 800' : 'Minimum 50';
   $('#chips').innerHTML = base.filter(v => v < lc).map(v => `<button class="chip" data-v="${v}">${v.toLocaleString('fr-FR')} ${cur === 'XOF' ? 'FCFA' : '€'}</button>`).join('') + `<button class="chip" data-v="${lc}">Tout le reste (${money(l)})</button>`;
 }
 $('#chips').onclick = e => { const v = e.target.dataset.v; if (!v) return; $('#amount').value = v;
@@ -372,6 +372,7 @@ $('#confirm').onclick = async () => {
   let amount = parseFloat(String($('#amount').value).replace(/\s/g, '').replace(',', '.'));
   if (cur === 'XOF' && amount > 0) amount = Math.round(amount / RATE * 100) / 100;
   if (mode === 'part' && current.goal > 0 && amount >= left(current) - 0.5) amount = left(current);
+  if (mode === 'part' && amount < Math.min(MIN, left(current))) { $('#err').textContent = 'La participation minimum est de 50 € (32 800 FCFA)'; return; }
   if (mode === 'part' && !(amount > 0)) { $('#err').textContent = 'Indique le montant de ta participation'; return; }
   const b = $('#confirm'), label = b.textContent; b.disabled = true; b.textContent = 'Un instant...';
   try {
