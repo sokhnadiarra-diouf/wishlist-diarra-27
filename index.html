@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wishlist · Votre Queen · Twenty Seven</title>
+<title>Wishlist · Le jour de la Queen</title>
 <meta name="description" content="La wishlist de votre Queen pour le 17 décembre. Choisis un cadeau, participe et laisse-lui une lettre.">
-<meta property="og:title" content="Votre Queen prend un an de plus · Twenty Seven">
+<meta property="og:title" content="Le 17 décembre, c'est le jour de la Queen">
 <meta property="og:description" content="17 décembre · Choisis un cadeau, participe avec le montant de ton choix et laisse-lui une lettre.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 40'><path d='M4 32 L2 8 L15 20 L26 3 L37 20 L50 8 L48 32 Z' fill='%23D9B45B'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@ a{color:inherit}
 header{padding:70px 0 40px;text-align:center}
 .crown{filter:drop-shadow(0 6px 18px rgba(217,180,91,.5))}
 .eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600;margin-top:14px}
-h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(42px,7vw,84px);line-height:1.02;margin:14px 0 6px}
+h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(36px,6vw,72px);line-height:1.02;margin:14px 0 6px}
 h1 em{font-style:italic;font-weight:600;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--blush));-webkit-background-clip:text;background-clip:text;color:transparent}
 .date{font-size:18px;color:var(--blush);font-weight:500}
 .intro{max-width:620px;margin:22px auto 0;color:#D6DCEF;line-height:1.65;font-size:16px}
@@ -149,8 +149,7 @@ th{color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:.08em;text-t
   <header>
     <div class="crown"><svg width="52" height="40" viewBox="0 0 52 40" fill="none"><path d="M4 32 L2 8 L15 20 L26 3 L37 20 L50 8 L48 32 Z" fill="url(#g)" stroke="#F3DC9A" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="34" width="44" height="4" rx="2" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="52" y2="40"><stop stop-color="#D9B45B"/><stop offset="1" stop-color="#F3DC9A"/></linearGradient></defs></svg></div>
     <div class="eyebrow">From Senegal to the world</div>
-    <h1>Votre Queen<br><em>prend un an de plus</em></h1>
-    <div class="date">Twenty Seven · 17 décembre</div>
+    <h1>Le 17 décembre,<br><em>c'est le jour de la Queen</em></h1>
     <p class="intro">Voici quelques idées qui me feraient plaisir. Tu peux offrir un cadeau en entier ou participer avec le montant de ton choix, puis l'envoyer par Revolut ou PayPal. Glisse-moi aussi une petite lettre, je les garderai toutes.</p>
     <div class="count" id="count"></div>
   </header>
@@ -358,7 +357,7 @@ async function openAdmin(code) {
   }).join('');
   const L = []; g.forEach(i => i.parts.forEach(x => { if (String(x.message).trim()) L.push(Object.assign({ title: i.title }, x)); }));
   L.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  $('#letters').innerHTML = L.length ? L.map(x => `<article class="letter"><div class="lt-crown">${crownSvg}</div><div class="lt-head">Pour notre Queen · Twenty Seven</div>
+  $('#letters').innerHTML = L.length ? L.map(x => `<article class="letter"><div class="lt-crown">${crownSvg}</div><div class="lt-head">Pour notre Queen · 17 décembre</div>
     <div class="lt-body">${esc(x.message)}</div><div class="lt-sign">Avec tout mon amour,<br><b>${esc(x.name)}</b></div>
     <div class="lt-foot">${esc(x.title)}${x.amount ? ' · ' + eur(x.amount) : ''}${x.date ? ' · ' + new Date(x.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''}</div></article>`).join('')
     : '<p class="noletters">Tes lettres apparaîtront ici dès que tes proches t\'écriront.</p>';
