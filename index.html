@@ -277,7 +277,7 @@ const RATE = 655.957;
 let cur = localStorage.getItem('wl_cur') || 'EUR';
 const cfa = n => (Math.round(n * RATE / 100) * 100).toLocaleString('fr-FR') + ' FCFA';
 const money = n => cur === 'XOF' ? cfa(n) : eur(n);
-const both = n => eur(n) + ' (≈ ' + cfa(n) + ')';
+const both = n => cur === 'XOF' ? cfa(n) + ' (≈ ' + eur(n) + ')' : eur(n) + ' (≈ ' + cfa(n) + ')';
 function setCur(c) { cur = c; localStorage.setItem('wl_cur', c);
   document.querySelectorAll('#cur button').forEach(b => b.classList.toggle('on', b.dataset.c === c)); if (items.length) render(); }
 document.addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return;
