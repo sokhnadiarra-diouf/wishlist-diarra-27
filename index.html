@@ -331,7 +331,7 @@ function render() {
     const own = Object.entries(mine).filter(([, v]) => v.id === i.id);
     const img = i.image ? `<img src="${esc(i.image)}" alt="" loading="lazy" onerror="this.remove()">` : '';
     const pct = i.goal > 0 ? Math.min(100, i.raised / i.goal * 100) : (i.complete ? 100 : 0);
-    const prog = i.goal > 0 ? `<div class="prog"><div class="bar"><i style="width:${pct}%"></i></div>
+    const prog = i.goal > 0 && i.split ? `<div class="prog"><div class="bar"><i style="width:${pct}%"></i></div>
       <div class="pt"><span><b>${money(i.raised)}</b> sur ${money(i.goal)}</span><span>${i.count} participant${i.count > 1 ? 's' : ''}</span></div></div>` : '';
     const mineHtml = own.length ? `<div class="mine">${own.map(([t, v]) => `<span>✓ ${v.how === 'achat' ? 'Tu l\'achètes directement' : 'Tu participes' + (v.amount ? ' (' + money(v.amount) + ')' : '')}<button data-pay="${esc(t)}">${v.how === 'achat' ? 'acheter' : 'payer'}</button><button data-cancel="${esc(t)}">annuler</button></span>`).join('')}</div>` : '';
     let acts;
